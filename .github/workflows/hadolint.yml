@@ -4,10 +4,10 @@ on: [push, pull_request]
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - run: brew install hadolint
       - name: Lint Dockerfiles
         run: |
-          hadolint {1.26,1.26-nofaccessat2,1.27,1.27-nofaccessat2}/Dockerfile
+          docker run --rm -v "$PWD:/work:ro" -w /work \
+            hadolint/hadolint:v2.16.1 hadolint */Dockerfile
